@@ -1,12 +1,14 @@
-const express=require("express");
+const express = require("express");
 const { signup, login } = require("../controller/auth.controller");
-const { validateSignup, validateLogin } = require("../middleware/user.validate");
+const validate = require("../middleware/validate.middleware");
+const {
+  signupSchema,
+  loginSchema,
+} = require("../middleware/validation.middleware");
 
-const router= express.Router();
+const router = express.Router();
 
+router.post("/signup", validate(signupSchema), signup);
+router.post("/login", validate(loginSchema), login);
 
-router.post("/signup",validateSignup,signup);
-router.post("/login",validateLogin,login);
-
-
-module.exports=router;
+module.exports = router;
